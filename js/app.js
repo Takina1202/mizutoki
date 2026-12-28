@@ -291,28 +291,18 @@
     if (st === 'IDLE') {
       main.textContent = 'はじめる';
       sub.textContent = settings.mode === 'countdown' ? Core.formatHMS(settings.countdownMs).replace(/^00:/, '') + ' 設定' : 'きろく';
-      $('statusText').textContent = settings.mode === 'countdown'
-        ? Core.formatJP(settings.countdownMs) + '、水の中で過ごします' : '魚は静かに呼吸しています';
       $('statePill').className = '';
     } else if (st === 'RUNNING') {
       main.textContent = '一時停止'; sub.textContent = '終了'; sub.classList.add('end');
-      $('statusText').textContent = timer.mode === 'countdown'
-        ? '計測中 ・ 経過 ' + Core.formatHMS(elapsed) : '計測中 — スマホを置いてどうぞ';
       $('statePill').textContent = '● 計測中'; $('statePill').className = 'show';
     } else if (st === 'PAUSED') {
       main.textContent = '再開する'; sub.textContent = '終了'; sub.classList.add('end');
-      $('statusText').textContent = '一時停止中 ・ ' + fishName() + 'も休んでいます';
-      $('statePill').textContent = '一時停止'; $('statePill').className = 'show';
     } else if (st === 'COMPLETED') {
       main.textContent = 'もう一度'; sub.textContent = 'とじる';
-      $('statusText').textContent = '計測を記録しました';
-      $('statePill').textContent = '完了'; $('statePill').className = 'show';
     }
     $('discardRow').hidden = !(st === 'PAUSED' || st === 'RUNNING');
     $('resultPanel').hidden = !(st === 'COMPLETED' && resultShown);
     var t = todayMs(now);
-    $('todayText').textContent = '今日 ' + Core.formatJP(t.today) + ' / 目標 ' + settings.goalMin + '分';
-    $('goalFill').style.width = Math.min(100, t.today / (settings.goalMin * 60000) * 100) + '%';
     $('fishBtnValue').textContent = fishName();
     $('recordsBtnValue').textContent = '今日 ' + Core.formatJP(t.today);
     document.title = st === 'RUNNING'
@@ -453,9 +443,10 @@
     $('discardBtn').classList.remove('armed');
   }
   function setMode(mode) {
-    if (timer.status === 'RUNNING' || timer.status === 'PAUSED') {
-      toast('計測中はモードを切り替えられません。終了してからどうぞ'); return;
+    if (timer.status === 'RUNNING') {
+      toast('計測中です。一時停止か終了してから切り替えてください'); return;
     }
+    if (timer.status === 'PAUSED') toast('一時停止中の計測を破棄して切り替えました');
     settings.mode = mode; saveSettings();
     timer = Core.newTimer(mode, settings.countdownMs, Date.now());
     resultShown = false; saveTimer(); renderUI();
