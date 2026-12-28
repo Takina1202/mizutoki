@@ -120,14 +120,18 @@
     staticFrom = themeFrom ? Aq.renderStatic(W, H, Aq.PALETTES[themeFrom], themeFrom, lay) : null;
     staticNow = Aq.renderStatic(W, H, Aq.PALETTES[themeNow], themeNow, lay);
   }
+  var resizeTimer = null;
   function resizeTank() {
     var r = $('tankWrap').getBoundingClientRect();
     if (r.width < 40 || r.height < 40) return;
-    var newH = Math.round(Math.max(190, Math.min(400, W * r.height / r.width)) / 6) * 6; /* quantize: no resize oscillation */
-    if (newH !== H || tank.width !== W) {
+    var newH = Math.round(Math.max(190, Math.min(400, W * r.height / r.width)) / 6) * 6;
+    if (tank.width === W && Math.abs(newH - H) < 12) return; /* ignore launch jitter: no canvas clear */
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
       H = newH; tank.width = W; tank.height = H; buildStatics();
       fish.x = Math.min(fish.x, W - 30); fish.y = Math.min(fish.y, H - 40);
-    }
+      drawTank(performance.now(), .033);
+    }, tank.width === W ? 250 : 0);
   }
   if (window.ResizeObserver) new ResizeObserver(resizeTank).observe($('tankWrap'));
 
@@ -192,6 +196,7 @@
     var blend = themeFrom ? Math.min(1, (nowMs - themeBlendStart) / 1400) : 1;
     var pal = blend < 1 ? Aq.blendPalettes(Aq.PALETTES[themeFrom], Aq.PALETTES[themeNow], blend)
                         : Aq.PALETTES[themeNow];
+    tctx.globalAlpha = 1; tctx.fillStyle = '#0d2138'; tctx.fillRect(0, 0, W, H);
     if (staticFrom && blend < 1) {
       tctx.globalAlpha = 1; tctx.drawImage(staticFrom, 0, 0);
       tctx.globalAlpha = blend; tctx.drawImage(staticNow, 0, 0); tctx.globalAlpha = 1;
@@ -991,6 +996,10 @@
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js').catch(function () {});
+      var swReloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (swReloaded) return; swReloaded = true; location.reload();
+      });
     });
   }
 })();

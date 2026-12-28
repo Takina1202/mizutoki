@@ -238,7 +238,7 @@
     lay.snow.forEach(function (p, i) {
       p.y += p.v * (opts.dtScale || 1); p.x += Math.sin(time * .6 + p.ph) * .05;
       if (p.y > H) { p.y = -2; p.x = (i * 47) % W; }
-      var tw = theme === 'night' ? (Math.sin(time * 1.6 + p.ph * 3) > .55 ? 1 : .35) : .8;
+      var tw = theme === 'night' ? .55 + .3 * Math.sin(time * 1.6 + p.ph * 3) : .8;
       ctx.globalAlpha = tw;
       ctx.fillStyle = theme === 'night' && i % 5 === 0 ? 'rgba(150,255,225,.9)' : pal.particle;
       ctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s);

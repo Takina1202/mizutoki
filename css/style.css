@@ -28,8 +28,7 @@ html{background:#050a16;color-scheme:dark}
 button{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 body{
   margin:0;font-family:var(--font);color:var(--ink);
-  background:
-    radial-gradient(circle at 50% -10%,var(--bg1),var(--bg2) 70%);
+  background:#050a16;
   transition:background 1.2s ease;
   overflow:hidden;
 }
