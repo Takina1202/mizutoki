@@ -106,9 +106,8 @@
   function applyTheme(next, instant) {
     if (next === themeNow && !instant) return;
     themeFrom = themeNow; themeNow = next; themeBlendStart = performance.now();
-    document.body.dataset.theme = next;
-    document.querySelector('meta[name="theme-color"]').setAttribute('content',
-      next === 'night' ? '#10192E' : next === 'morning' ? '#489EAD' : '#197F9F');
+    document.body.dataset.theme = 'night'; /* chrome is always night; only the sea changes */
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', '#10192E');
     buildStatics();
     if (audio.playing) audio.setTheme(next); else audio.theme = next;
     renderUI();
@@ -556,7 +555,7 @@
       b.onclick = function () {
         settings.theme = d.id; saveSettings();
         applyTheme(effectiveTheme()); buildThemeGrid();
-        toast(d.id === 'auto' ? '自動にしました（今は' + themeLabel(themeNow) + '）' : themeLabel(d.id) + 'の水槽にしました');
+        toast(d.id === 'auto' ? '自動にしました（今は' + themeLabel(themeNow) + '）' : themeLabel(d.id) + 'の海にしました');
       };
       grid.appendChild(b);
     });
@@ -1013,7 +1012,7 @@
     }
     records = demo.filter(Boolean);
   }
-  document.body.dataset.theme = themeNow;
+  document.body.dataset.theme = 'night';
   syncAudio(); updateSoundBtn(); buildThemeGrid(); buildTimeSheet();
   resizeTank(); buildStatics(); drawLogo(); updateDate();
   loadRecords().then(function () {

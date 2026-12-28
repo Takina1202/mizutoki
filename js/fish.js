@@ -80,9 +80,9 @@
 
   function bodyColor(sp, u, t, x, y) {
     var c = sp.c, col;
-    if (t < .32) col = mix(c.dark, c.main, t / .32);
-    else if (t < .72) col = mix(c.main, c.light, (t - .32) / .4 * .55);
-    else col = mix(c.light, c.belly, (t - .72) / .28);
+    if (t < .3) col = mix(c.dark, c.main, .3);
+    else if (t < .68) col = c.main;
+    else col = mix(c.light, c.belly, .45);
     switch (sp.pattern) {
       case 'patches': // goldfish white patches
         if (blob(u, t, 7.3) > 1.42 && t > .3) col = mix('#fff6e8', c.light, .18);
@@ -115,11 +115,11 @@
         break;
       }
       case 'betta':
-        if ((x + y) % 3 === 0) col = mix(col, '#7fe8e0', .22);
+        if (t < .3) col = mix(col, '#7fe8e0', .25);
         if (t > .75) col = mix(col, c.accent, .35);
         break;
       case 'guppy':
-        if ((x * 2 + y) % 4 === 0) col = mix(col, '#b8fff2', .3);
+        if (t > .68) col = mix(col, '#b8fff2', .3);
         if (u > .78) col = mix(col, '#ffd23d', .3);
         break;
       case 'puffer':
@@ -138,8 +138,6 @@
         if (Math.abs(u - .62) < .028 && Math.abs(t - .52) < .085) col = c.accent; // small heart-light
         break;
     }
-    if (hash(x, y) > .975) col = mix(col, '#ffffff', .14);      // scale glint
-    else if (hash(x + 40, y) < .018) col = mix(col, c.dark, .2); // scale shade
     return col;
   }
 
@@ -149,13 +147,20 @@
     o = o || {};
     var dir = o.dir || 1, phase = o.phase || 0, amp = o.amp == null ? 1 : o.amp;
     var scale = o.scale || 1, inflate = o.inflate || 1;
-    var L = sp.len, H = sp.h * inflate, TL = sp.tailLen;
+    var L = sp.len * .92, H = sp.h * 1.14 * inflate, TL = sp.tailLen * .95;
+    var chunk = Math.max(2.2, sp.len / 17); /* low-res chunky dot, PIXELKIN-style */
     ctx.save();
     if (o.alpha != null) ctx.globalAlpha = o.alpha;
     function bend(u) { return Math.round(Math.sin(phase - u * 2.4) * amp * 3.2 * Math.pow(1 - u, 1.4)); }
     function px(lx, ly, col) {
+      var gx = Math.round(lx / chunk) * chunk, gy = Math.round(ly / chunk) * chunk;
+      var x0 = Math.round(cx + dir * (gx - chunk / 2) * scale);
+      var x1 = Math.round(cx + dir * (gx + chunk / 2) * scale);
+      var y0 = Math.round(cy + (gy - chunk / 2) * scale);
+      var y1 = Math.round(cy + (gy + chunk / 2) * scale);
       ctx.fillStyle = col;
-      ctx.fillRect(Math.round(cx + dir * lx * scale), Math.round(cy + ly * scale), Math.ceil(scale), Math.ceil(scale));
+      ctx.fillRect(Math.min(x0, x1), Math.min(y0, y1),
+                   Math.max(1, Math.abs(x1 - x0)), Math.max(1, Math.abs(y1 - y0)));
     }
     var pitch = (o.pitch || 0) * .16;
 
@@ -262,7 +267,7 @@
 
     /* --- eye & mouth --- */
     var eyeX = L * .36, eyeY = -H * .13 + bend(.86) + pitch * eyeX;
-    var er = sp.eye * .82, blink = o.blink || 0;
+    var er = sp.eye * 1.15, blink = o.blink || 0;
     for (var ex = -er - 1; ex <= er + 1; ex++) for (var ey = -er - 1; ey <= er + 1; ey++) {
       var dd = Math.sqrt(ex * ex + ey * ey);
       if (dd > er + .6) continue;
@@ -271,6 +276,9 @@
       px((eyeX + ex), (eyeY + ey), ecol);
     }
     if (blink <= .5) px((eyeX + er * .35), (eyeY - er * .4), '#ffffff');
+    /* blush cheek */
+    px(eyeX - er * 1.9, eyeY + er * 1.25, 'rgba(255,150,160,.75)');
+    px(eyeX - er * 1.9 + chunk, eyeY + er * 1.25, 'rgba(255,150,160,.55)');
     var mouthOpen = breath > .72 || (o.celebrate || 0) > 0;
     var mx = L / 2 - 1, my = H * .02 + bend(1) + pitch * mx;
     px(mx, my, sp.c.out);

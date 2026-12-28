@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>水刻 — MIZUTOKI｜ドット絵の水族館タイマー</title>
 <meta name="description" content="スマートフォンを置いている間、小さな魚が静かに泳ぎ続けるドット絵の水族館型タイマー。勉強・読書・仕事・休息のお供に。">
-<meta name="theme-color" content="#197F9F">
+<meta name="theme-color" content="#10192E">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-theme="day">
+<body data-theme="night">
 <div id="app">
   <div id="device">
     <header id="topbar">
@@ -74,7 +74,7 @@
 
       <nav id="subRow" aria-label="その他の操作">
         <button class="pbtn small" id="fishBtn"><span class="sub-label">さかな</span><span class="sub-value" id="fishBtnValue">金魚</span></button>
-        <button class="pbtn small" id="themeBtn"><span class="sub-label">そら</span><span class="sub-value" id="themeBtnValue">昼</span></button>
+        <button class="pbtn small" id="themeBtn"><span class="sub-label">うみ</span><span class="sub-value" id="themeBtnValue">昼</span></button>
         <button class="pbtn small" id="recordsBtn"><span class="sub-label">きろく</span><span class="sub-value" id="recordsBtnValue">今日 0分</span></button>
       </nav>
     </section>
@@ -95,10 +95,10 @@
   </div>
 </section>
 
-<section class="sheet" id="themeSheet" hidden aria-label="空の色を選ぶ">
-  <div class="sheet-head"><h2>そらの色</h2><button class="pbtn icon-btn sheet-close" data-close aria-label="閉じる">✕</button></div>
+<section class="sheet" id="themeSheet" hidden aria-label="海の色を選ぶ">
+  <div class="sheet-head"><h2>うみの色</h2><button class="pbtn icon-btn sheet-close" data-close aria-label="閉じる">✕</button></div>
   <div class="sheet-body"><div id="themeGrid"></div>
-  <p class="note">自動は時刻で切り替わります（5時〜朝、11時〜昼、17時〜夜）。音楽も一緒に変わります。</p></div>
+  <p class="note">海の色だけが変わります。まわりはいつも夜です。自動は時刻で切り替わります（5時〜朝、11時〜昼、17時〜夜）。音楽も一緒に変わります。</p></div>
 </section>
 
 <section class="sheet" id="timeSheet" hidden aria-label="時間を設定する">
