@@ -10,7 +10,7 @@
 
   /* ---------- settings & persistence ---------- */
   var settings = {
-    theme: 'auto', fish: 'kingyo', fishNames: {}, music: true, sfx: true,
+    theme: 'night', fish: 'kingyo', fishNames: {}, music: true, sfx: true,
     endSound: true, volume: .55, focusHide: true, wakeLock: false,
     reduced: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches,
     powerSaver: false, goalMin: 60, mode: 'stopwatch', countdownMs: 25 * 60000, purpose: ''
@@ -93,9 +93,7 @@
   });
 
   /* ---------- theme ---------- */
-  function effectiveTheme() {
-    return settings.theme === 'auto' ? Core.autoTheme(new Date().getHours()) : settings.theme;
-  }
+  function effectiveTheme() { return 'night'; } /* the sea is always night; no theme selection */
   var themeNow = effectiveTheme(), themeFrom = null, themeBlendStart = 0;
   var audio = new window.MizutokiAudio.Engine();
   function syncAudio() {
@@ -316,16 +314,13 @@
     $('todayText').textContent = '今日 ' + Core.formatJP(t.today) + ' / 目標 ' + settings.goalMin + '分';
     $('goalFill').style.width = Math.min(100, t.today / (settings.goalMin * 60000) * 100) + '%';
     $('fishBtnValue').textContent = fishName();
-    $('themeBtnValue').textContent = settings.theme === 'auto' ? '自動・' + themeLabel(themeNow) : themeLabel(themeNow);
     $('recordsBtnValue').textContent = '今日 ' + Core.formatJP(t.today);
     document.title = st === 'RUNNING'
       ? Core.formatHMS(display) + ' ・ 水刻 MIZUTOKI' : '水刻 — MIZUTOKI｜ドット絵の水族館タイマー';
   }
-  function themeLabel(t) { return t === 'morning' ? '朝' : t === 'day' ? '昼' : '夜'; }
   function updateDate() {
     var d = new Date();
     $('dateLine').textContent = Core.dateLabel(d) + ' ・ ' + Core.fiscalYear(d) + '年度';
-    if (settings.theme === 'auto') applyTheme(effectiveTheme());
   }
   var toastTimer = null;
   function toast(msg) {
@@ -499,7 +494,6 @@
     b.addEventListener('click', function () { closeSheets(); });
   });
   $('fishBtn').addEventListener('click', function () { openSheet('fishSheet'); });
-  $('themeBtn').addEventListener('click', function () { openSheet('themeSheet'); });
   $('recordsBtn').addEventListener('click', function () { openSheet('recordsSheet'); });
   $('settingsBtn').addEventListener('click', function () { openSheet('settingsSheet'); });
 
@@ -538,28 +532,6 @@
     toast(v ? '名前を「' + v + '」にしました' : '名前を戻しました');
   });
 
-  /* theme selector */
-  function buildThemeGrid() {
-    var grid = $('themeGrid'); grid.innerHTML = '';
-    var defs = [
-      { id: 'morning', name: '朝', desc: '夜明けの水辺。淡い桃色と水色。', css: 'linear-gradient(180deg,#FFD6B8,#BDE7E6 45%,#489EAD)' },
-      { id: 'day', name: '昼', desc: '透明度の高い青。砂に光の模様。', css: 'linear-gradient(180deg,#A4E9E6,#5FD2DB 45%,#197F9F)' },
-      { id: 'night', name: '夜', desc: '月明かりと発光する微粒子。', css: 'linear-gradient(180deg,#255570,#152847 60%,#10192E)' },
-      { id: 'auto', name: '自動', desc: '時刻に合わせて静かに移り変わる。', css: 'linear-gradient(90deg,#FFD6B8,#5FD2DB 50%,#152847)' }
-    ];
-    defs.forEach(function (d) {
-      var b = document.createElement('button');
-      b.className = 'theme-card' + (settings.theme === d.id ? ' on' : '');
-      b.innerHTML = '<div class="theme-swatch" style="background:' + d.css + '"></div>' +
-        '<span class="tn">' + d.name + '</span><span class="td">' + d.desc + '</span>';
-      b.onclick = function () {
-        settings.theme = d.id; saveSettings();
-        applyTheme(effectiveTheme()); buildThemeGrid();
-        toast(d.id === 'auto' ? '自動にしました（今は' + themeLabel(themeNow) + '）' : themeLabel(d.id) + 'の海にしました');
-      };
-      grid.appendChild(b);
-    });
-  }
 
   /* time setting */
   function syncTimeSheet() {
@@ -942,7 +914,6 @@
     if (e.code === 'Space') { e.preventDefault(); if (!openSheetId) $('mainBtn').click(); }
     else if (e.key === 'Escape') closeSheets();
     else if (e.key === 'f') openSheet('fishSheet');
-    else if (e.key === 't') openSheet('themeSheet');
     else if (e.key === 'r') openSheet('recordsSheet');
   });
 
@@ -1013,7 +984,7 @@
     records = demo.filter(Boolean);
   }
   document.body.dataset.theme = 'night';
-  syncAudio(); updateSoundBtn(); buildThemeGrid(); buildTimeSheet();
+  syncAudio(); updateSoundBtn(); buildTimeSheet();
   resizeTank(); buildStatics(); drawLogo(); updateDate();
   loadRecords().then(function () {
     seedDemo();
