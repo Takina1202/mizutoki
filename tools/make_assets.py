@@ -39,7 +39,7 @@ ICON_JS = """
       ctx.fillRect(x+sway, L-6-i, 3, 1); } };
   weed(6,42,'#1c6e4a'); weed(13,30,'#2e9e6b'); weed(114,38,'#1c6e4a'); weed(121,26,'#2e9e6b');
   // goldfish (actual app renderer)
-  const sp = MizutokiFish.BY_ID.kingyo;
+  const sp = MizutokiFish.BY_ID.medaka;
   const scale = maskable ? 0.92 : 1.12;
   MizutokiFish.drawFish(ctx, sp, L/2 + 12*scale, L/2 - 2,
     { phase: 1.15, amp: .85, scale, breath: .45 });

@@ -6,42 +6,21 @@
   'use strict';
 
   var SPECIES = [
-    { id:'kingyo', name:'金魚', sub:'人懐っこい', len:54, h:30, tailLen:22, tail:'fan', peak:.62, blunt:2.6, top:.52,
-      c:{out:'#5b2410',dark:'#c94f12',main:'#f07d1e',light:'#ffb03a',belly:'#fff3e0',fin:'rgba(255,150,60,.55)',accent:'#e2541e'},
-      pattern:'patches', speed:1, eye:2.6, dorsal:.34, anal:.3, pect:9, desc:'橙と白。近づくと寄ってくる。' },
-    { id:'medaka', name:'メダカ', sub:'少し臆病', len:34, h:11, tailLen:9, tail:'round', peak:.55, blunt:1.7, top:.46,
+    { id:'medaka', name:'メダカ', sub:'少し臆病', display:1.55, len:34, h:11, tailLen:9, tail:'round', peak:.55, blunt:1.7, top:.46,
       c:{out:'#3d545e',dark:'#93aeb5',main:'#c9dbdc',light:'#e6f0ee',belly:'#f4f8f2',fin:'rgba(200,225,225,.5)',accent:'#5f8291'},
       pattern:'medaka', speed:1.15, eye:1.9, dorsal:.5, anal:.55, pect:5, desc:'銀青の小さな影。群れの記憶。' },
     { id:'koi', name:'錦鯉', sub:'堂々としている', len:72, h:27, tailLen:18, tail:'fork', peak:.58, blunt:2.4, top:.5,
       c:{out:'#4a2c22',dark:'#d8cfc0',main:'#f6efe2',light:'#fffaf0',belly:'#fffdf6',fin:'rgba(250,240,220,.55)',accent:'#d63c22'},
       pattern:'koi', speed:.8, eye:2.2, dorsal:.3, anal:.26, pect:10, desc:'白地に緋の斑。ゆったりと巡る。' },
-    { id:'clown', name:'クマノミ', sub:'元気で好奇心旺盛', len:44, h:24, tailLen:11, tail:'round', peak:.6, blunt:2.5, top:.52,
-      c:{out:'#4a1e08',dark:'#d95d10',main:'#f5821f',light:'#ffa63d',belly:'#ffb84d',fin:'rgba(255,160,70,.6)',accent:'#ffffff'},
-      pattern:'clown', speed:1.1, eye:2.4, dorsal:.36, anal:.32, pect:8, desc:'橙に白の三本帯。よく跳ねる。' },
-    { id:'tang', name:'ナンヨウハギ', sub:'マイペース', len:58, h:30, tailLen:14, tail:'crescent', peak:.6, blunt:2.7, top:.52,
-      c:{out:'#101c4e',dark:'#1c3fae',main:'#2b5ce6',light:'#4d86ff',belly:'#7fb0ff',fin:'rgba(70,120,255,.55)',accent:'#ffd83d'},
-      pattern:'tang', speed:1.05, eye:2.3, dorsal:.34, anal:.3, pect:9, desc:'群青と黄色い尾。南の海の色。' },
-    { id:'betta', name:'ベタ', sub:'優雅', len:48, h:22, tailLen:28, tail:'veil', peak:.64, blunt:2.3, top:.5,
-      c:{out:'#2a0e33',dark:'#5e1a6e',main:'#93308f',light:'#c65bb0',belly:'#e08ac4',fin:'rgba(190,70,160,.45)',accent:'#ff7a59'},
-      pattern:'betta', speed:.7, eye:2.2, dorsal:.55, anal:.68, pect:7, desc:'ヴェールのような鰭を引く。' },
-    { id:'neon', name:'ネオンテトラ', sub:'光を集める', len:36, h:13, tailLen:10, tail:'fork', peak:.56, blunt:1.9, top:.48,
-      c:{out:'#14313d',dark:'#1d6f8e',main:'#37c8e8',light:'#a8f2ff',belly:'#eef6ee',fin:'rgba(180,235,245,.5)',accent:'#e83a2e'},
-      pattern:'neon', speed:1.2, eye:2, dorsal:.42, anal:.4, pect:5, desc:'青い光の線と赤い尾。' },
-    { id:'angel', name:'エンゼルフィッシュ', sub:'静かに漂う', len:50, h:40, tailLen:16, tail:'filament', peak:.55, blunt:3.4, top:.5,
-      c:{out:'#2c3440',dark:'#8fa3b0',main:'#cfdde2',light:'#eef4f2',belly:'#f8fbf6',fin:'rgba(205,225,230,.45)',accent:'#232a33'},
-      pattern:'angel', speed:.65, eye:2.3, dorsal:1.0, anal:1.0, pect:6, desc:'銀の円盤に黒い帯。' },
-    { id:'guppy', name:'グッピー', sub:'よく泳ぎ回る', len:38, h:15, tailLen:18, tail:'guppyfan', peak:.66, blunt:2, top:.48,
+    { id:'guppy', name:'グッピー', sub:'よく泳ぎ回る', display:1.3, len:38, h:15, tailLen:18, tail:'guppyfan', peak:.66, blunt:2, top:.48,
       c:{out:'#173d3a',dark:'#1d7a72',main:'#2fb3a3',light:'#7fe0cd',belly:'#e6f4e4',fin:'rgba(255,150,60,.6)',accent:'#ff8a3d'},
       pattern:'guppy', speed:1.25, eye:2.1, dorsal:.6, anal:.4, pect:6, desc:'孔雀のような尾を広げる。' },
-    { id:'puffer', name:'フグ', sub:'のんびり屋', len:46, h:34, tailLen:10, tail:'round', peak:.6, blunt:3, top:.52,
-      c:{out:'#4d3d16',dark:'#a98c3a',main:'#d9bc62',light:'#efdc96',belly:'#fbf3d8',fin:'rgba(240,220,150,.55)',accent:'#6e5a24'},
-      pattern:'puffer', speed:.6, eye:2.8, dorsal:.28, anal:.28, pect:8, desc:'丸い体に小さな鰭。驚くと膨らむ。' },
-    { id:'mola', name:'マンボウ', sub:'ゆったり', len:64, h:50, tailLen:6, tail:'clavus', peak:.58, blunt:3.6, top:.5,
-      c:{out:'#33424e',dark:'#6e8896',main:'#9db6c0',light:'#c8dade',belly:'#eef4f0',fin:'rgba(170,200,205,.55)',accent:'#54707e'},
-      pattern:'mola', speed:.45, eye:2.2, dorsal:1.05, anal:1.05, pect:7, desc:'月を眺めるような大きな円盤。' },
-    { id:'suikage', name:'透影', sub:'水刻の魚', len:50, h:24, tailLen:20, tail:'veil', peak:.6, blunt:2.5, top:.5,
-      c:{out:'#2a5f74',dark:'#8fd0dc',main:'#c4eef2',light:'#dcf8f4',belly:'#f2fdf8',fin:'rgba(160,230,235,.4)',accent:'#ff9db4'},
-      pattern:'glass', speed:.85, eye:2.5, dorsal:.5, anal:.55, pect:8, desc:'透き通る体に小さな灯り。水刻だけの魚。' }
+    { id:'neon', name:'ネオンテトラ', sub:'光を集める', display:1.4, len:36, h:13, tailLen:10, tail:'fork', peak:.56, blunt:1.9, top:.48,
+      c:{out:'#14313d',dark:'#1d6f8e',main:'#37c8e8',light:'#a8f2ff',belly:'#eef6ee',fin:'rgba(180,235,245,.5)',accent:'#e83a2e'},
+      pattern:'neon', speed:1.2, eye:2, dorsal:.42, anal:.4, pect:5, desc:'青い光の線と赤い尾。' },
+    { id:'clown', name:'クマノミ', sub:'元気で好奇心旺盛', len:44, h:24, tailLen:11, tail:'round', peak:.6, blunt:2.5, top:.52,
+      c:{out:'#4a1e08',dark:'#d95d10',main:'#f5821f',light:'#ffa63d',belly:'#ffb84d',fin:'rgba(255,160,70,.6)',accent:'#ffffff'},
+      pattern:'clown', speed:1.1, eye:2.4, dorsal:.36, anal:.32, pect:8, desc:'橙に白の三本帯。よく跳ねる。' }
   ];
   var BY_ID = {}; SPECIES.forEach(function (s) { BY_ID[s.id] = s; });
 
@@ -146,7 +125,7 @@
   function drawFish(ctx, sp, cx, cy, o) {
     o = o || {};
     var dir = o.dir || 1, phase = o.phase || 0, amp = o.amp == null ? 1 : o.amp;
-    var scale = o.scale || 1, inflate = o.inflate || 1;
+    var scale = (o.scale || 1) * (sp.display || 1), inflate = o.inflate || 1;
     var L = sp.len * .92, H = sp.h * 1.14 * inflate, TL = sp.tailLen * .95;
     var chunk = Math.max(2.2, sp.len / 17); /* low-res chunky dot, PIXELKIN-style */
     ctx.save();

@@ -150,15 +150,15 @@ test('clock anomaly detection', () => {
   assert.equal(Core.clockAnomaly(t, T0 + 30 * Core.DAY), true);
 });
 
-test('12 fish species, all distinct configurations', () => {
-  assert.equal(Fish.SPECIES.length, 12);
+test('5 fish species, all distinct configurations', () => {
+  assert.equal(Fish.SPECIES.length, 5);
   const ids = new Set(Fish.SPECIES.map(s => s.id));
-  assert.equal(ids.size, 12);
+  assert.equal(ids.size, 5);
   const patterns = new Set(Fish.SPECIES.map(s => s.pattern));
-  assert.ok(patterns.size >= 11, 'patterns mostly unique: ' + patterns.size);
+  assert.equal(patterns.size, 5, 'patterns unique: ' + patterns.size);
   for (const s of Fish.SPECIES) {
     assert.ok(s.len >= 30 && s.len <= 80, s.id + ' length');
     assert.ok(s.name && s.desc && s.c.main && s.c.out, s.id + ' fields');
   }
-  assert.equal(Fish.SPECIES[0].id, 'kingyo'); // default goldfish
+  assert.deepEqual(Fish.SPECIES.map(s => s.id), ['medaka','koi','guppy','neon','clown']);
 });

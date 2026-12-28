@@ -10,7 +10,7 @@
 
   /* ---------- settings & persistence ---------- */
   var settings = {
-    theme: 'night', fish: 'kingyo', fishNames: {}, music: true, sfx: true,
+    theme: 'night', fish: 'medaka', fishNames: {}, music: true, sfx: true,
     endSound: true, volume: .55, focusHide: true, wakeLock: false,
     reduced: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches,
     powerSaver: false, goalMin: 60, mode: 'stopwatch', countdownMs: 25 * 60000, purpose: ''
@@ -19,6 +19,7 @@
     var saved = JSON.parse(localStorage.getItem('mizutoki.settings.v1') || 'null');
     if (saved) Object.keys(settings).forEach(function (k) { if (k in saved) settings[k] = saved[k]; });
   } catch (e) {}
+  if (!Fish.BY_ID[settings.fish]) settings.fish = 'medaka'; /* removed species fall back */
   if (params.get('theme')) settings.theme = params.get('theme');
   if (params.get('fish') && Fish.BY_ID[params.get('fish')]) settings.fish = params.get('fish');
   if (params.get('mode')) settings.mode = params.get('mode');
@@ -973,7 +974,7 @@
       demo.push(Core.validateRecord({
         id: 'demo-' + i, startAt: start, endAt: start + dur, durationMs: dur,
         mode: i % 2 ? 'countdown' : 'stopwatch', targetMs: dur, completed: true,
-        fish: 'kingyo', theme: 'day', purpose: PURPOSES[i % PURPOSES.length], memo: '',
+        fish: 'medaka', theme: 'day', purpose: PURPOSES[i % PURPOSES.length], memo: '',
         segments: [{ start: start, end: start + dur }]
       }));
     }
