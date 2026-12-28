@@ -17,29 +17,29 @@ ICON_JS = """
   cv.width = L; cv.height = L;
   const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
   // deep blue-green water, pixel bands
-  const bands = ['#2b7f96','#22748c','#1a6880','#145a72','#0f4c63','#0b3f55'];
+  const bands = ['#255570','#1d4662','#173a55','#122e47','#0e2439','#0a1a2c'];
   bands.forEach((c,i)=>{ ctx.fillStyle=c; ctx.fillRect(0, Math.floor(i*L/6), L, Math.ceil(L/6)); });
   // dither sparkle
   ctx.fillStyle='rgba(255,255,255,.10)';
   for(let i=0;i<130;i++){ ctx.fillRect((i*37)%L,(i*53)%L,1,1); }
   // light rays
-  ctx.fillStyle='rgba(228,250,244,.13)';
+  ctx.fillStyle='rgba(178,222,217,.10)';
   [[18,16],[58,22],[96,13]].forEach(([x,w])=>{
     ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x+w,0);
     ctx.lineTo(x+w+26,L); ctx.lineTo(x+26,L); ctx.closePath(); ctx.fill();
   });
   // sand hint at bottom
-  ctx.fillStyle='#e8d5a8';
+  ctx.fillStyle='#8a7a5c';
   for(let x=0;x<L;x++){ const e=L-7+Math.round(Math.sin(x*.09)*2); ctx.fillRect(x,e,1,L-e); }
-  ctx.fillStyle='#c9ab72';
+  ctx.fillStyle='#6e6046';
   for(let i=0;i<40;i++){ ctx.fillRect((i*29)%L, L-6+((i*7)%5), 1, 1); }
   // seaweed corners
   const weed=(x,h,c)=>{ ctx.fillStyle=c;
     for(let i=0;i<h;i++){ const sway=Math.round(Math.sin(i*.22+x)*2.4*(i/h));
       ctx.fillRect(x+sway, L-6-i, 3, 1); } };
-  weed(6,42,'#1c6e4a'); weed(13,30,'#2e9e6b'); weed(114,38,'#1c6e4a'); weed(121,26,'#2e9e6b');
-  // goldfish (actual app renderer)
-  const sp = MizutokiFish.BY_ID.medaka;
+  weed(6,42,'#123c34'); weed(13,30,'#1f5c50'); weed(114,38,'#123c34'); weed(121,26,'#1f5c50');
+  // neon tetra (actual app renderer)
+  const sp = MizutokiFish.BY_ID.neon;
   const scale = maskable ? 0.92 : 1.12;
   MizutokiFish.drawFish(ctx, sp, L/2 + 12*scale, L/2 - 2,
     { phase: 1.15, amp: .85, scale, breath: .45 });

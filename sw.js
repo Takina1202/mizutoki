@@ -1,6 +1,6 @@
 /* MIZUTOKI service worker — offline-first, versioned cache.
    Records live in IndexedDB/localStorage and are never touched by updates. */
-const CACHE = 'mizutoki-v1.6.0';
+const CACHE = 'mizutoki-v1.7.0';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './css/style.css',
