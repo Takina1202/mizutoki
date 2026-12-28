@@ -116,7 +116,7 @@ body[data-theme="night"] #modeToggle button[aria-selected="true"]{background:lin
 #clock{width:min(88%,340px);height:auto;image-rendering:pixelated}
 #controls{display:grid;grid-template-columns:1.65fr 1fr;gap:12px}
 #controls .pbtn{min-height:58px;font-size:17px;font-weight:800;letter-spacing:.14em;border-radius:16px}
-#subBtn.end{color:#b03a2a}
+#subBtn.end{color:#ff9a3d}
 #discardRow{text-align:center;margin-top:-4px}
 .text-btn{background:none;border:0;font-family:var(--font);font-size:12px;color:var(--ink-soft);
   text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 10px;min-height:32px}
