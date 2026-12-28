@@ -71,3 +71,9 @@
 | **合計** | **100** | **85** | 目標95には未達。次は実機検証と魚の手描き緻密化 |
 
 重大欠陥（誤計測・記録消失・二重保存・操作不能・画面崩れ・仮素材・アイコン未生成・オフライン破綻）は、検証範囲内では確認されていません。
+
+## 公開（2026-12-28）
+- Unity Play / unityroom は Unity 製 WebGL ビルド専用で、HTML/JS 製 PWA をそのまま載せられないため、PWA の性質を保てる GitHub Pages に公開した。
+- 公開URL: https://takina1202.github.io/mizutoki/ （ドメイン・場所欄に muse 表示なし、期限なし）
+- リポジトリ: https://github.com/Takina1202/mizutoki （公開リポジトリ。無料 GitHub Pages の条件）
+- 公開後に実URLで HTTP 200（トップ / manifest / sw.js / icon-512）とタイトル表示を確認。公開URLからの実ブラウザ撮影はこの環境の Chromium が外部接続できないため未実施（ローカル同一ファイルで撮影・操作QA済み）。
