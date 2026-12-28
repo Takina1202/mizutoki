@@ -22,7 +22,8 @@ body[data-theme="night"]{
   --btn:#273c5c;--btn-edge:#0d1a2e;--tray:#101f36;--sheet:#1b2c44;--line:#33506e;
   --pill:rgba(16,28,46,.85);
 }
-html,body{height:100%}
+html,body{height:100%;overscroll-behavior:none}
+body{position:fixed;inset:0;width:100%}
 html{background:#050a16;color-scheme:dark}
 button{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 body{
@@ -37,7 +38,7 @@ body::before{ /* faint dot grid like a desk mat */
   background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.4px);
   background-size:22px 22px;
 }
-#app{height:100dvh;display:flex;align-items:center;justify-content:center;
+#app{height:100%;display:flex;align-items:center;justify-content:center;
   padding:calc(8px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right))
           calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));}
 #device{
@@ -149,7 +150,7 @@ body.focus #controls{opacity:.0;pointer-events:none;height:0;overflow:hidden}
 #backdrop{position:fixed;inset:0;background:rgba(6,24,36,.48);z-index:20;opacity:0;transition:opacity .3s}
 #backdrop.show{opacity:1}
 .sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);z-index:21;
-  width:min(100%,520px);max-height:86dvh;display:flex;flex-direction:column;
+  width:min(100%,520px);max-height:86%;display:flex;flex-direction:column;
   background:var(--sheet);color:var(--ink);border:3px solid var(--frame);border-bottom:0;
   border-radius:26px 26px 0 0;box-shadow:0 -14px 40px rgba(0,0,0,.35);
   transition:transform .38s cubic-bezier(.32,.9,.35,1);

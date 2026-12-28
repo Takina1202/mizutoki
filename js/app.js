@@ -123,7 +123,7 @@
   function resizeTank() {
     var r = $('tankWrap').getBoundingClientRect();
     if (r.width < 40 || r.height < 40) return;
-    var newH = Math.round(Math.max(190, Math.min(400, W * r.height / r.width)));
+    var newH = Math.round(Math.max(190, Math.min(400, W * r.height / r.width)) / 6) * 6; /* quantize: no resize oscillation */
     if (newH !== H || tank.width !== W) {
       H = newH; tank.width = W; tank.height = H; buildStatics();
       fish.x = Math.min(fish.x, W - 30); fish.y = Math.min(fish.y, H - 40);
